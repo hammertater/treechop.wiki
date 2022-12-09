@@ -29,7 +29,7 @@ public static void enqueueIMC(InterModEnqueueEvent event) {
 
 ### Fabric
 
-With Fabric, an API instance can be retrieved using the "treechop:api_provider" in the shared object store:
+With Fabric, an API instance can be retrieved using the `"treechop:api_provider"` in the shared object store:
 
 ```java
 TreeChopAPI api = null;
