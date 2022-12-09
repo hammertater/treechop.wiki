@@ -34,9 +34,11 @@ With Fabric, an API instance can be retrieved using the `"treechop:api_provider"
 ```java
 TreeChopAPI api = null;
 
-if (FabricLoader.getInstance().getObjectShare().get("treechop:api_provider") instanceof ITreeChopAPIProvider provider) {
-    api = provider.get("your_mod_id");
-}
+FabricLoader.getInstance().getObjectShare().whenAvailable("treechop:api_provider", (key, value) -> {
+    if (value instanceof ITreeChopAPIProvider provider) {
+        api = provider.get("your_mod_id");
+    }
+});
 ```
 
 ## Using the API instance
