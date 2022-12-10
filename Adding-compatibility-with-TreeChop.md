@@ -63,7 +63,7 @@ public static void makePlanksChoppable(TreeChopAPI api) {
 
 ### Example 2: change a block's chopped texture
 
-Let's create a handler that changes the chopped texture for the `minecraft:mushroom_stem` block. Normally, when a block is chopped, TreeChop tries to look up a stripped version of the block, then uses textures from the model for that blockstate. So, to change the chopped texture for a block, we can point TreeChop to a different stripped blockstate using the `IStrippableBlock` interface. Let's point it to `minecraft:gold_block`:
+Normally, when a block is chopped, TreeChop tries to look up a stripped version of the block, then uses textures from the model assigned to the stripped blockstate. So, to change the chopped texture for a block, we can point TreeChop to a different stripped blockstate using the `IStrippableBlock` interface. Let's create a handler that changes the chopped texture for the `minecraft:mushroom_stem` block to look like `minecraft:gold_block`:
 
 ```java
 public class MushroomStemHandler implements ht.treechop.api.IStrippableBlock{
