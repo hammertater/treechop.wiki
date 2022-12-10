@@ -18,7 +18,7 @@ The safest way to use the API is to first get a `TreeChopAPI` instance, which pr
 - Enable/disable chopping for specific items*
 - Register handlers for blocks and items to change chopping-related behaviors
 
-Changes to blocks or items via the API will override the settings specified in `config/treechop-common.toml`. For example, if a user tries to blacklist a block from being choppable, it will still be choppable if it was marked as such using the API. So, use with caution, and only for things that can't be accomplished using block/item tags (see previous section).
+Changes to blocks or items via the API will override the settings specified in `config/treechop-common.toml`. For example, if a user tries to blacklist a block from being choppable, it will still be choppable if it was marked as such using the API. So, use with caution, and only for things that can't be accomplished using block tags (see previous section).
 
 The methods provided by `TreeChopAPI` are documented [in the source code](https://github.com/hammertater/treechop/blob/main/shared/src/main/java/ht/treechop/api/TreeChopAPI.java).
 
