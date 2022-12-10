@@ -51,7 +51,17 @@ FabricLoader.getInstance().getObjectShare().whenAvailable("treechop:api_provider
 });
 ```
 
-### Example 1: change a block's chopped texture
+### Example 1: make a block choppable
+
+As mentioned earlier, simply marking a block as "choppable" should be done using block tags. The advantage of using the API is that changes can be made at runtime. Still, avoid doing this unless absolutely necessary. Note that TreeChop does not sync these changes between clients and servers.
+
+```java
+public static void makePlanksChoppable(TreeChopAPI api) {
+    api.overrideChoppableBlock(Blocks.OAK_PLANKS, true);
+}
+```
+
+### Example 2: change a block's chopped texture
 
 Let's create a handler that changes the chopped texture for the `minecraft:mushroom_stem` block. Normally, when a block is chopped, TreeChop tries to look up a stripped version of the block, then uses textures from the model for that blockstate. So, to change the chopped texture for a block, we can point TreeChop to a different stripped blockstate using the `IStrippableBlock` interface. Let's point it to `minecraft:gold_block`:
 
@@ -68,7 +78,7 @@ and use a `TreeChopAPI` to register the handler:
 
 ```java
 public static void registerMushroomStemHandler(TreeChopAPI api) {
-    api.registerChoppableBlockBehavior(Blocks.MUSHROOM_STEM, new MushroomStemHandler()));
+    api.registerChoppableBlockBehavior(Blocks.MUSHROOM_STEM, new MushroomStemHandler());
 }
 ```
 
@@ -76,5 +86,62 @@ And now mushrooms look like gold blocks when chopped:
 
 ![image](https://user-images.githubusercontent.com/74752031/206829675-4cfac072-afcf-4cca-9820-b821c08b6a64.png)
 
+### Example 3: change a block's chopped radius
 
-UNDER CONSTRUCTION
+Some mods add logs that are slimmer than full-size blocks. If slim block are treated like normal logs, the chopped block will start *bigger* than the original block. To fix this, use the `ISimpleChoppableBlock` interface, which provides default implementations for many of the block-related interfaces in the API. Override the `getRadius` method to return the radius of the slim log (for reference, full blocks have radius 8, and each chop reduces the radius by 1). Note that this has some implications on how many chops a tree will take to fell, [as documented in the source code](https://github.com/hammertater/treechop/blob/main/shared/src/main/java/ht/treechop/api/ISimpleChoppableBlock.java).
+
+```java
+public class SlimLogHandler implements ISimpleChoppableBlock {
+    @Override
+    public int getRadius(BlockGetter level, BlockPos blockPos, BlockState blockState) {
+        return 5;
+    }
+}
+```
+
+As before, use a `TreeChopAPI` to register the handler:
+
+```java
+public static void registerMushroomStemHandler(TreeChopAPI api) {
+    api.registerChoppableBlockBehavior(MyBlocks.SLIM_LOG, new SlimLogHandler());
+}
+```
+
+### Example 4: make an item chop twice as fast
+
+The `IChoppingItem` can be used to change when an item can be used to chop (maybe it only chops when powered), and how many chops it performs when breaking a block (the default is 1). Let's make `minecraft:diamond_axe` perform 2 chops instead of 1:
+
+```java
+public class SuperAxeHandler implements IChoppingItem {
+    @Override
+    public boolean canChop(Player player, ItemStack tool, Level level, BlockPos pos, BlockState target) {
+        return true; // Always allow chopping
+    }
+
+    @Override
+    public int getNumChops(ItemStack tool, BlockState target) {
+        return 2; // When breaking a block, add 2 chops instead of 1
+    }
+```
+
+A `TreeChopAPI` can register the handler:
+
+```java
+public static void registerSuperAxe(TreeChopAPI api) {
+    api.registerChoppingItemBehavior(Items.DIAMOND_AXE, new SuperAxeHandler());
+}
+```
+
+## Option 2: implement TreeChop interfaces in Block and Item classes (via mixins)
+
+Instead of using handlers, classes that extend Block or Item can implement TreeChop interfaces directly. To avoid creating a dependency on TreeChop, this is best done using [mixins](https://github.com/SpongePowered/Mixin/wiki/). Here's an example:
+
+```java
+@Mixin(SomeLogBlock.class)
+public class SomeLogBlockMixin implements ISimpleChoppableBlock {
+    @Override
+    public int getRadius(BlockGetter level, BlockPos blockPos, BlockState blockState) {
+        return 5;
+    }
+}
+```
