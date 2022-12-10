@@ -134,7 +134,7 @@ public static void registerSuperAxe(TreeChopAPI api) {
 
 ## Option 2: implement TreeChop interfaces in Block and Item classes (via mixins)
 
-Instead of using handlers, classes that extend Block or Item can implement TreeChop interfaces directly. To avoid creating a dependency on TreeChop, this is best done using [mixins](https://github.com/SpongePowered/Mixin/wiki/). Here's an example:
+Instead of using handlers, classes that extend Block or Item can implement TreeChop interfaces directly. This can be useful when you want all blocks (or items) of a certain class to have special behaviors, but don't know the list of block (or item) IDs that use that class (for example, when a block class is defined in a library for use by other mods). To avoid creating a required dependency on TreeChop, interfaces can be implemented using [mixins](https://github.com/SpongePowered/Mixin/wiki/). For example:
 
 ```java
 @Mixin(SomeLogBlock.class)
