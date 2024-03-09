@@ -1,6 +1,10 @@
 # Using tags
 Some basic compatibility can be accomplished using block tags. Using the default TreeChop configuration settings, any blocks that have the `#minecraft:logs` or `#treechop:choppables` tags should be choppable. Similarly, any blocks that have the `#minecraft:leaves` or `#treechop:leaves_like` tags will be automatically destroyed when felling a tree. The `#treechop:choppables` and `#treechop:leaves_like` tags are for blocks that should be choppable (or considered leaves) but don't necessarily belong in `#minecraft:logs` or `#minecraft:leaves`.
 
+# Using loot tables
+
+Under construction
+
 # Using the API
 
 The API enables more advanced control over chopping mechanics. All API-related classes are found in the `ht.treechop.api` package, and the source files are split across three locations:
