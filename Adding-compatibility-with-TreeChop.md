@@ -3,7 +3,59 @@ Some basic compatibility can be accomplished using block tags. Using the default
 
 # Using loot tables
 
-Under construction
+Special `chopping` loot tables can be used to drop loot or run functions whenever a block is chopped. The `chopping` loot table has all the functionality of the vanilla `blocks` table, but with two added conditions (with more to come in the future, feel free to make suggestions):
+
+* `treechop:count_block_chops`: Check the number of chops on the block. Specified as a `range` in the same way as the `minecraft:value_check` predicate: it can either be an integer, or a range object with `min` and `max` (inclusive) properties. Both cases are shown in the example below.
+* `treechop:tree_felled`: True if this chop also felled the tree. This only happens for the block that was chopped.
+
+Things to note:
+* The `chopping` loot table is check for each **single** chop that is performed. This matters for modded tools that perform more than one chop. For example, if a tool performs 3 chops when breaking a block, the loot table will be checked 3 times, each time incrementing the chop count.
+* If a chopped block is broken normally (e.g., while sneaking) or as part of a felled tree, the regular `blocks` loot table drops will spawn, if any. This includes whenever the `treechop:tree_felled` condition is met.
+
+In the example below, chopping will drop a `minecraft:coal` on the first two chops and a `minecraft:diamond` when the tree is felled:
+
+`data/treechop/loot_tables/chopping/chopped_log.json`
+
+```json
+{
+  "type": "treechop:chopping",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:coal",
+              "conditions": [
+                {
+                  "condition": "treechop:count_block_chops",
+                  "range": {
+                    "min": 1,
+                    "max": 2
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:diamond",
+              "conditions": [
+                {
+                  "condition": "treechop:tree_felled"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
 # Using the API
 
@@ -12,7 +64,7 @@ The API enables more advanced control over chopping mechanics. All API-related c
 - Fabric only: https://github.com/hammertater/treechop/tree/main/fabric/src/main/java/ht/treechop/api
 - Forge only: https://github.com/hammertater/treechop/tree/main/forge/src/main/java/ht/treechop/api
 
-Most of the important stuff is in Shared. The Fabric- and Forge-specific bits of the API are primarily for adding event listeners.
+Most classes are defined in Shared. The Fabric- and Forge-specific bits of the API are primarily for adding event listeners.
 
 ## Option 1: get an API instance
 
