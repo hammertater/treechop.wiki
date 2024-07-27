@@ -7,7 +7,7 @@ And that's it!
 
 If for some reason your "tree" blocks shouldn't have the normal logs and leaves tags (things like huge mushrooms etc.), there are two alternative, more specific tags: `#treechop:choppables` (for blocks that can be chopped) and `#treechop:leaves_like` (for connected blocks that should automatically break when the "tree" is felled).
 
-## Common problems
+## Common tree detection problems
 * "*TreeChop isn't working*" - By default, TreeChop only detects a tree if it is connected to leaves blocks (anything with the `#minecraft:leaves` or `#treechop:leaves_like` tags)
 * "*Felling a tree leaves behind floating logs*" - TreeChop doesn't detect logs that aren't touching each other. This often happens when log blocks are separated by leaves
 * "*Felling a tree leaves behind floating leaves*" - TreeChop doesn't detect leaves that aren't touching each other
