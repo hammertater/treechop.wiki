@@ -1,7 +1,18 @@
-# Using tags
-Some basic compatibility can be accomplished using block tags. Using the default TreeChop configuration settings, any blocks that have the `#minecraft:logs` or `#treechop:choppables` tags should be choppable. Similarly, any blocks that have the `#minecraft:leaves` or `#treechop:leaves_like` tags will be automatically destroyed when felling a tree. The `#treechop:choppables` and `#treechop:leaves_like` tags are for blocks that should be choppable (or considered leaves) but don't necessarily belong in `#minecraft:logs` or `#minecraft:leaves`.
+# Use block tags to tell TreeChop how to detect trees
+For TreeChop to detect modded trees, only two things are needed:
+* Log blocks should have the `#minecraft:logs` or `#minecraft:logs_that_burn` tag
+* Leaves blocks should have the `#mincraft:leaves` tag
 
-# Using loot tables
+And that's it!
+
+If for some reason your "tree" blocks shouldn't have the normal logs and leaves tags (things like huge mushrooms etc.), there are two alternative, more specific tags: `#treechop:choppables` (for blocks that can be chopped) and `#treechop:leaves_like` (for connected blocks that should automatically break when the "tree" is felled).
+
+## Common problems
+* "*TreeChop isn't working*" - By default, TreeChop only detects a tree if it is connected to leaves blocks (anything with the `#minecraft:leaves` or `#treechop:leaves_like` tags)
+* "*Felling a tree leaves behind floating logs*" - TreeChop doesn't detect logs that aren't touching each other. This often happens when log blocks are separated by leaves
+* "*Felling a tree leaves behind floating leaves*" - TreeChop doesn't detect leaves that aren't touching each other
+
+# Use loot tables to change what happens when chopping
 
 Special `chopping` loot tables can be used to drop loot or run functions whenever a block is chopped. The `chopping` loot table has all the functionality of the vanilla `blocks` table, but with two added conditions (with more to come in the future, feel free to make suggestions):
 
@@ -57,7 +68,7 @@ In the example below, chopping will drop a `minecraft:coal` on the first two cho
 }
 ```
 
-# Using the API
+# Use the API for everything else
 
 The API enables more advanced control over chopping mechanics. All API-related classes are found in the `ht.treechop.api` package, and the source files are split across three locations:
 - Shared (Fabric & Forge): https://github.com/hammertater/treechop/tree/main/shared/src/main/java/ht/treechop/api.
